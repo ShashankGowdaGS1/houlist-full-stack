@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* =====================================================
+   THEME TOKENS
+===================================================== */
+
+@theme {
+  --color-primary: #004274;
+  --color-primary-light: #2CACE2;
+  --color-primary-dark: #202C38;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #FF8C35;
+  --color-secondary-foreground: #000000;
+
+  --color-background: #F5F5F5;
+  --color-foreground: #111827;
+  --color-border: #E5E7EB;
+  --color-muted: #F9FAFB;
+  --color-muted-foreground: #6B7280;
+
+  --font-primary: "Roboto", sans-serif;
+  --font-secondary: "Mulish", sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-card: 0 5px 20px rgba(0,0,0,0.08);
+  --shadow-soft: 0 10px 30px rgba(0,0,0,0.06);
+  --shadow-hover: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+
+/* =====================================================
+   BASE STYLES
+===================================================== */
+
+body {
+  font-family: var(--font-primary);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+#root {
+  height: auto;
+}
+
+
+/* =====================================================
+   CONTAINER SYSTEM
+===================================================== */
+
+.container-custom {
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.container {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+
+/* =====================================================
+   CUSTOM ANIMATIONS
+===================================================== */
+
+@keyframes text-glow {
+  0% { opacity: 0.6; letter-spacing: 0.4em; }
+  50% { opacity: 1; letter-spacing: 0.55em; }
+  100% { opacity: 0.6; letter-spacing: 0.4em; }
+}
+
+.animate-text-glow {
+  animation: text-glow 2s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   HERO BACKGROUND ANIMATIONS
+===================================================== */
+
+@keyframes skyline-move {
+  0% { transform: translateX(-10%); }
+  50% { transform: translateX(10%); }
+  100% { transform: translateX(-10%); }
+}
+
+.animate-skyline {
+  animation: skyline-move 30s linear infinite;
+}
+
+@keyframes map-scale {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.animate-map {
+  animation: map-scale 20s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   REACT SLICK GLOBAL FIX
+===================================================== */
+
+/* React Slick Safe Fix */
+
+.slick-slide {
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.slick-list {
+  margin: 0 -8px;
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   TESTIMONIAL SLIDER
+===================================================== */
+
+/* Swiper testimonial center card effect */
+
+.testimonial-slider .swiper-slide {
+  opacity: 0.6;
+  transition: all 0.5s ease;
+}
+
+.testimonial-slider .swiper-slide-active {
+  opacity: 1;
+}
+
+.testimonial-slider .swiper-slide-active .testimonial-card {
+  transform: translateY(-40px) scale(1.05);
+  background: rgba(255,255,255,0.25);
+  z-index: 10;
+}
+
+
+
+
+/* =====================================================
+   FADE ANIMATION
+===================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes letterMorph {
+
+0%{
+opacity:0;
+transform:rotateX(-90deg) translateY(40px) scale(0.7);
+font-family:inherit;
+}
+
+40%{
+opacity:1;
+transform:rotateX(20deg) translateY(-6px) scale(1.1);
+}
+
+70%{
+transform:rotateX(-10deg) translateY(2px) scale(0.95);
+}
+
+100%{
+transform:rotateX(0deg) translateY(0) scale(1);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+
+  color: var(--color-primary-light);                 /* empty inside */
+  -webkit-text-stroke: 1px #ff7a1a;   /* orange outline */
+}
+
+}
+
+.animate-letter{
+animation: letterMorph 0.9s ease forwards;
+}
+
+/* rotating ring */
+
+.loader-ring{
+width:120px;
+height:120px;
+border-radius:50%;
+border:5px solid #2CACE2;
+border-top-color:#ff8c35;
+animation:spin 1.5s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+/* PreloaderOne */
+/* loader ring */
+
+.loader-ring{
+width:120px;
+height:120px;
+border-radius:50%;
+border:5px solid #2CACE2;
+border-top-color:#ff8c35;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+
+/* hollow orange outline text */
+
+.holo-text span{
+color:transparent;
+-webkit-text-stroke:1px #ff8c35;
+}
+
+
+/* rotating letters */
+
+.rotate-in{
+display:inline-block;
+opacity:0;
+transform:rotateY(-90deg);
+animation:rotateLetter 1s ease forwards;
+/* animation:rotateLetter 2s ease infinite; */
+}
+
+@keyframes rotateLetter{
+
+0%{
+opacity:0;
+transform:rotateY(-90deg);
+}
+
+60%{
+opacity:1;
+transform:rotateY(10deg);
+}
+
+100%{
+opacity:1;
+transform:rotateY(0deg);
+}
+
+}
